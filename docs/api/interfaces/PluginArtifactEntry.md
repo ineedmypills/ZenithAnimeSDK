@@ -1,0 +1,19 @@
+[**@zenith/sdk**](../index.md)
+
+***
+
+[@zenith/sdk](../index.md) / PluginArtifactEntry
+
+# Interface: PluginArtifactEntry
+
+Defined in: [models.ts:909](https://github.com/ineedmypills/ZenithAnimeSDK/blob/main/sdk-ts/src/models.ts#L909)
+
+Artifact entry paths inside the `.zpk` envelope.
+
+## Properties
+
+| Property | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| <a id="android"></a> `android?` | `string` | Legacy Android dex path. | [models.ts:918](https://github.com/ineedmypills/ZenithAnimeSDK/blob/main/sdk-ts/src/models.ts#L918) |
+| <a id="js"></a> `js?` | `string` | JavaScript bundle entrypoint relative to package root (e.g. `"index.js"`). | [models.ts:923](https://github.com/ineedmypills/ZenithAnimeSDK/blob/main/sdk-ts/src/models.ts#L923) |
+| <a id="jvm"></a> `jvm?` | `string` | Legacy JVM jar path. | [models.ts:913](https://github.com/ineedmypills/ZenithAnimeSDK/blob/main/sdk-ts/src/models.ts#L913) |

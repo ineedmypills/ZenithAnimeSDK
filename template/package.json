@@ -1,0 +1,22 @@
+{
+  "name": "zenith-provider-template",
+  "version": "0.1.0",
+  "description": "Zenith Media Player TypeScript Provider Template",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node esbuild.config.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && node tools/package.mjs",
+    "verify": "node tools/verify.mjs"
+  },
+  "dependencies": {
+    "@zenith/sdk": "file:./vendor/zenith-sdk-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
