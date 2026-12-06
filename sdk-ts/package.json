@@ -6,6 +6,9 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "zenith-sdk": "./bin/zenith-sdk.mjs"
+  },
   "exports": {
     ".": {
       "import": "./dist/index.js",
@@ -34,9 +37,14 @@
     "./polyfills": {
       "import": "./dist/polyfills.js",
       "types": "./dist/polyfills.d.ts"
+    },
+    "./cli": {
+      "import": "./dist/cli.js",
+      "types": "./dist/cli.d.ts"
     }
   },
   "files": [
+    "bin",
     "dist",
     "src"
   ],

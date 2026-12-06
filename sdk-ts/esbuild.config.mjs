@@ -81,7 +81,7 @@ const sdkFixturePath = path.resolve("../fixtures/sample-provider.bundle.js");
 if (fs.existsSync(path.dirname(sdkFixturePath))) {
   fs.writeFileSync(sdkFixturePath, bundleContent, "utf-8");
 }
-const appResourcePath = path.resolve("../../Zenith.App/core/data/src/jvmTest/resources/quickjs/sample-provider.bundle.js");
+const appResourcePath = path.resolve("../../ZenithAnime/core/data/src/jvmTest/resources/quickjs/sample-provider.bundle.js");
 if (fs.existsSync(path.dirname(appResourcePath))) {
   fs.writeFileSync(appResourcePath, bundleContent, "utf-8");
 }

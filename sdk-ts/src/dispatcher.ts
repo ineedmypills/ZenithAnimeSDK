@@ -4,6 +4,7 @@ import { RawImportEntry } from "./models.js";
 
 declare global {
   var __zenith_dispatch: ((requestJson: string) => Promise<string>) | undefined;
+  var __zenith_provider_id: string | undefined;
 }
 
 /**
@@ -93,7 +94,8 @@ export async function handleZenithDispatch(requestJson: string): Promise<string>
     const opType = (op.kind ?? op.type ?? op.operation ?? "").replace(/^.*[.$]/, "");
     const provider = globalThis.__zenith_provider;
     const importer = globalThis.__zenith_bookmark_importer;
-    const context = new ProviderContext(op.providerId ?? "quickjs-provider", op.settings ?? {});
+    const providerId = globalThis.__zenith_provider_id ?? op.providerId ?? "quickjs-provider";
+    const context = new ProviderContext(providerId, op.settings ?? {});
 
     let resultValue: any = null;
 
@@ -574,7 +576,14 @@ export async function handleZenithDispatch(requestJson: string): Promise<string>
         if (!importer?.readBookmarks) {
           throw new Error("Bookmark importer readBookmarks not implemented");
         }
-        const source = new MemoryBookmarkSource(op.lines ?? op.sampleLines ?? []);
+        const lines: string[] = Array.isArray(op.lines)
+          ? op.lines
+          : Array.isArray(op.sampleLines)
+            ? op.sampleLines
+            : typeof op.content === "string"
+              ? op.content.split(/\r?\n/)
+              : [];
+        const source = new MemoryBookmarkSource(lines);
         const importCtx: ImportContext = {
           bookmark: (c) => c,
           logger: context.logger,
@@ -591,7 +600,7 @@ export async function handleZenithDispatch(requestJson: string): Promise<string>
         resultValue = {
           kind: "ImportData",
           type: "ImportData",
-          result: { sourceName: op.providerId ?? "importer", entries },
+          result: { sourceName: providerId, entries },
         };
         break;
       }

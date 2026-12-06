@@ -8,7 +8,7 @@
 
 > **handleZenithDispatch**(`requestJson`): `Promise`\<`string`\>
 
-Defined in: [dispatcher.ts:90](https://github.com/ineedmypills/ZenithAnimeSDK/blob/main/sdk-ts/src/dispatcher.ts#L90)
+Defined in: [dispatcher.ts:91](https://github.com/ineedmypills/ZenithAnimeSDK/blob/main/sdk-ts/src/dispatcher.ts#L91)
 
 Handles incoming dispatched operation JSON from the Zenith Kotlin host runtime.
 

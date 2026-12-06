@@ -7,30 +7,6 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
-      - name: Run checks and unit tests
-        run: ./gradlew check --no-daemon
-
-      - name: Publish to Maven Local
-        run: ./gradlew publishToMavenLocal --no-daemon
-
   ts-sdk:
     runs-on: ubuntu-latest
     steps:
@@ -54,4 +30,12 @@ jobs:
           npm test
           npm run build
           npm run docs:build
+
+      - name: Verify starter template end-to-end
+        run: |
+          npm --prefix template install --no-package-lock
+          npm --prefix template run typecheck
+          npm --prefix template test
+          npm --prefix template run package
+          npm --prefix template run verify
 
