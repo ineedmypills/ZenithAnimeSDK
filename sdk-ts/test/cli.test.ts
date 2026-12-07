@@ -68,18 +68,24 @@ describe("@zenith/sdk CLI tooling", () => {
     const indexRes = generateRepoIndex({
       repoDir: outDir,
       output: indexPath,
-      baseUrl: "https://example.com/repo",
+      baseUrl: "https://example.com/pages",
+      artifactBaseUrl: "https://github.com/org/repo/releases/download/v1.0.0",
     });
     expect(indexRes.count).toBe(1);
 
     const catalog = JSON.parse(fs.readFileSync(indexPath, "utf-8"));
-    expect(catalog.version).toBe(1);
+    expect(catalog.version).toBe(2);
     expect(catalog.providers).toHaveLength(1);
     expect(catalog.providers[0].id).toBe("demo_provider");
-    expect(catalog.providers[0].androidArtifact.url).toBe("https://example.com/repo/demo_provider.zpk");
-    expect(catalog.providers[0].desktopArtifact.sha256).toBe(artifacts[0].sha256);
+    expect(catalog.providers[0].artifact.url).toBe(
+      "https://github.com/org/repo/releases/download/v1.0.0/demo_provider.zpk"
+    );
+    expect(catalog.providers[0].artifact.sha256).toBe(artifacts[0].sha256);
+    expect(catalog.providers[0].androidArtifact).toBeUndefined();
+    expect(catalog.providers[0].desktopArtifact).toBeUndefined();
+    expect(catalog.providers[0].icon).toBe("https://example.com/pages/icons/demo_provider.png");
     expect(catalog.providers[0].entryClass).toBeUndefined();
-    expect(fs.existsSync(path.join(outDir, "catalog.json"))).toBe(true);
+    expect(fs.existsSync(path.join(outDir, "catalog.json"))).toBe(false);
     expect(fs.existsSync(path.join(outDir, "icons", "demo_provider.png"))).toBe(true);
   });
 

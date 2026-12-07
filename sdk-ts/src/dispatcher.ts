@@ -249,7 +249,22 @@ export async function handleZenithDispatch(requestJson: string): Promise<string>
       }
 
       case "CatalogFilters": {
-        const filterGroups = provider?.getFilters ? await provider.getFilters(context) : [];
+        const rawGroups = provider?.getFilters ? await provider.getFilters(context) : [];
+        const filterGroups = Array.isArray(rawGroups)
+          ? rawGroups.map((group: any) => ({
+              ...group,
+              filters: Array.isArray(group?.filters)
+                ? group.filters.map((filter: any) => {
+                    const discriminator = filter?.kind ?? filter?.type ?? "select";
+                    return {
+                      ...filter,
+                      kind: discriminator,
+                      type: filter?.type ?? discriminator,
+                    };
+                  })
+                : [],
+            }))
+          : [];
         resultValue = {
           kind: "CatalogFilterList",
           type: "CatalogFilterList",

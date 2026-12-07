@@ -397,6 +397,53 @@ export function verifySinglePackage(zpkPath: string): VerifiedPackage {
   }
 
   const manifestEntry = entries.find((e) => e.name === "manifest.json");
+const CANONICAL_SETTING_TYPES = new Set([
+  "TEXT",
+  "PASSWORD",
+  "URL",
+  "BOOLEAN",
+  "SELECT",
+  "MIRROR_LIST",
+  "ACTION",
+  "AUTH_FORM",
+  "INFO",
+]);
+
+function validateCanonicalSettingsJson(raw: string, zpkName: string): void {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (e) {
+    throw new Error(`${zpkName}: settings.json is not valid JSON: ${e instanceof Error ? e.message : String(e)}`);
+  }
+  if (!Array.isArray(parsed)) {
+    throw new Error(`${zpkName}: settings.json must be a top-level JSON array of setting specs`);
+  }
+  const seenKeys = new Set<string>();
+  for (let i = 0; i < parsed.length; i++) {
+    const item = parsed[i];
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      throw new Error(`${zpkName}: settings.json[${i}] must be an object`);
+    }
+    const rec = item as Record<string, unknown>;
+    if (typeof rec.key !== "string" || !/^[a-z0-9_]+$/.test(rec.key)) {
+      throw new Error(`${zpkName}: settings.json[${i}].key must be lowercase snake_case`);
+    }
+    if (seenKeys.has(rec.key)) {
+      throw new Error(`${zpkName}: settings.json contains duplicate key '${rec.key}'`);
+    }
+    seenKeys.add(rec.key);
+    if (typeof rec.label !== "string" || !rec.label.trim()) {
+      throw new Error(`${zpkName}: settings.json[${i}] ('${rec.key}') must have a non-empty 'label'`);
+    }
+    if (typeof rec.type !== "string" || !CANONICAL_SETTING_TYPES.has(rec.type)) {
+      throw new Error(
+        `${zpkName}: settings.json[${i}] ('${rec.key}') has non-canonical type '${String(rec.type)}' (expected one of ${Array.from(CANONICAL_SETTING_TYPES).join(", ")})`
+      );
+    }
+  }
+}
+
   if (!manifestEntry) {
     throw new Error(`${path.basename(zpkPath)}: Missing manifest.json`);
   }
@@ -410,6 +457,12 @@ export function verifySinglePackage(zpkPath: string): VerifiedPackage {
   );
   if (!validation.valid) {
     throw new Error(`${path.basename(zpkPath)}: Envelope validation failed:\n${validation.errors.join("\n")}`);
+  }
+
+  const settingsEntry = entries.find((e) => e.name === "settings.json");
+  if (settingsEntry) {
+    const settingsRaw = extractZipEntry(buf, settingsEntry).toString("utf-8");
+    validateCanonicalSettingsJson(settingsRaw, path.basename(zpkPath));
   }
 
   return { zpkPath, manifest, entries };
@@ -449,6 +502,7 @@ export interface IndexOptions {
   repoDir: string;
   output: string;
   baseUrl?: string;
+  artifactBaseUrl?: string;
   repoName?: string;
   repoDesc?: string;
   repoIcon?: string;
@@ -462,6 +516,7 @@ export function generateRepoIndex(options: IndexOptions): { count: number; outpu
   fs.mkdirSync(iconsDir, { recursive: true });
 
   const baseUrl = (options.baseUrl ?? "").replace(/\/+$/, "");
+  const artifactBaseUrl = (options.artifactBaseUrl ?? options.baseUrl ?? "").replace(/\/+$/, "");
   const zpkFiles = fs
     .readdirSync(repoDir)
     .filter((f) => f.endsWith(".zpk"))
@@ -490,7 +545,7 @@ export function generateRepoIndex(options: IndexOptions): { count: number; outpu
     const zpkBuf = fs.readFileSync(zpkPath);
     const sha256 = crypto.createHash("sha256").update(zpkBuf).digest("hex");
     const zpkFileName = path.basename(zpkPath);
-    const artifactUrl = baseUrl ? `${baseUrl}/${zpkFileName}` : zpkFileName;
+    const artifactUrl = artifactBaseUrl ? `${artifactBaseUrl}/${zpkFileName}` : zpkFileName;
 
     const iconName = manifest.icon ?? "icon.png";
     const iconEntry = verified.entries.find((e) => e.name === iconName);
@@ -502,6 +557,7 @@ export function generateRepoIndex(options: IndexOptions): { count: number; outpu
     }
 
     const artifact = { url: artifactUrl, sha256 };
+    const i18n = manifest.i18n && Object.keys(manifest.i18n).length > 0 ? manifest.i18n : undefined;
 
     providers.push({
       id: manifest.id,
@@ -520,16 +576,18 @@ export function generateRepoIndex(options: IndexOptions): { count: number; outpu
       contentTypes: manifest.contentTypes ?? [],
       targetLanguages: manifest.targetLanguages ?? [],
       isNsfw: manifest.isNsfw ?? false,
-      i18n: manifest.i18n ?? {},
-      localizedNames: manifest.localizedNames ?? {},
-      localizedDescriptions: manifest.localizedDescriptions ?? {},
-      androidArtifact: artifact,
-      desktopArtifact: artifact,
+      ...(i18n
+        ? { i18n }
+        : {
+            localizedNames: manifest.localizedNames ?? {},
+            localizedDescriptions: manifest.localizedDescriptions ?? {},
+          }),
+      artifact,
     });
   }
 
   const catalog = {
-    version: 1,
+    version: 2,
     name: options.repoName || "Zenith Community Repository",
     description: options.repoDesc || "Официальный репозиторий плагинов сообщества Zenith",
     icon: options.repoIcon || (baseUrl ? `${baseUrl}/icon.png` : "icon.png"),
@@ -540,13 +598,6 @@ export function generateRepoIndex(options: IndexOptions): { count: number; outpu
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   const serialized = JSON.stringify(catalog, null, 2);
   fs.writeFileSync(outputPath, serialized, "utf-8");
-
-  const baseName = path.basename(outputPath);
-  const companionName =
-    baseName === "index.json" ? "catalog.json" : baseName === "catalog.json" ? "index.json" : null;
-  if (companionName) {
-    fs.writeFileSync(path.join(path.dirname(outputPath), companionName), serialized, "utf-8");
-  }
 
   console.log(`[zenith-sdk index] Generated catalog with ${providers.length} provider(s) -> ${outputPath}`);
   return { count: providers.length, outputPath };
@@ -619,6 +670,7 @@ export async function runCli(argv: string[]): Promise<number> {
           repoDir,
           output,
           baseUrl: flags["base-url"],
+          artifactBaseUrl: flags["artifact-base-url"],
           repoName: flags["repo-name"],
           repoDesc: flags["repo-desc"],
           repoIcon: flags["repo-icon"],
@@ -631,7 +683,7 @@ export async function runCli(argv: string[]): Promise<number> {
             "  build   [--dir <path>] [--providers-dir <path>] [--define-env SYM=ENV,...]\n" +
             "  package [--dir <path>] [--providers-dir <path>] [--out <dir>]\n" +
             "  verify  <file.zpk | dir>\n" +
-            "  index   --repo-dir <dir> --output <index.json> [--base-url <url>]"
+            "  index   --repo-dir <dir> --output <index.json> [--base-url <url>] [--artifact-base-url <url>]"
         );
         return 1;
       }

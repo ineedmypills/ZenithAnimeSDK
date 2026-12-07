@@ -1,3 +1,4 @@
+import "./polyfills.js";
 /**
  * Core provider declaration and lifecycle contracts for Zenith media plugins.
  *
