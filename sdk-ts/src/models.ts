@@ -555,6 +555,46 @@ export interface ProviderVideoSource {
  * };
  * ```
  */
+/**
+ * Rule mapping a JSON field inside an incoming WebSocket text frame to a dynamic HTTP header
+ * applied on every proxied manifest/segment request during playback.
+ */
+export interface StreamHeaderUpdateRule {
+  /** Dot-separated JSON path in incoming WebSocket frames (e.g. `"token"` or `"data.sessionHash"`). */
+  jsonPath: string;
+  /** HTTP header name updated dynamically on proxied media requests (e.g. `"Authorization"`). */
+  headerName: string;
+  /** Optional prefix prepended to the extracted string value (e.g. `"Bearer "`). */
+  headerPrefix?: string | null;
+}
+
+/**
+ * Optional declarative playback session managed by the Zenith host runtime.
+ *
+ * Enables stateless QuickJS plugins to describe streams that require a host-managed
+ * WebSocket keepalive/token-rotation channel and/or a local loopback HLS proxy for
+ * per-segment dynamic HTTP headers, without keeping long-lived JS loops in QuickJS.
+ */
+export interface StreamSessionConfig {
+  /** Optional `ws://` or `wss://` endpoint for session keepalive or dynamic header updates. */
+  wsUrl?: string | null;
+  /** Optional HTTP headers sent during the WebSocket upgrade handshake. */
+  wsHeaders?: Record<string, string>;
+  /** Optional initial text frames sent right after the WebSocket connects. */
+  wsInitMessages?: string[];
+  /** Optional periodic heartbeat interval in milliseconds (host clamps to >= 1000ms). */
+  wsHeartbeatMs?: number | null;
+  /** Optional heartbeat text template; supports the `{{bytesLoaded}}` placeholder. */
+  wsHeartbeatTemplate?: string | null;
+  /** Rules mapping incoming WebSocket JSON fields to live HTTP headers. */
+  wsHeaderUpdates?: StreamHeaderUpdateRule[];
+  /** When `true` (or when `wsUrl` is set), host routes manifest & segments through its loopback proxy. */
+  useLocalProxy?: boolean;
+}
+
+/**
+ * Embedded or sidecar subtitle tracks associated with this stream.
+ */
 export interface ProviderMediaStream {
   /**
    * Direct media URL (e.g. HLS `.m3u8`, MP4, or DASH manifest).
@@ -595,6 +635,11 @@ export interface ProviderMediaStream {
    * Embedded or sidecar subtitle tracks associated with this stream.
    */
   subtitles?: ProviderSubtitle[];
+
+  /**
+   * Optional host-managed playback session (WebSocket token rotation / local loopback HLS proxy).
+   */
+  session?: StreamSessionConfig | null;
 }
 
 /**
