@@ -7179,6 +7179,19 @@ if (typeof globalThis !== "undefined") {
           };
           break;
         }
+        case "CatalogContentPolicy": {
+          const policy = provider?.getContentPolicy ? await provider.getContentPolicy(context) : {
+            supportsAgeRating: false,
+            ratingTiers: [],
+            supportsAdultToggle: false
+          };
+          resultValue = {
+            kind: "CatalogContentPolicy",
+            type: "CatalogContentPolicy",
+            ...policy
+          };
+          break;
+        }
         case "CatalogDetails": {
           if (!provider?.getDetails) {
             throw new Error("Catalog details capability not implemented by provider");

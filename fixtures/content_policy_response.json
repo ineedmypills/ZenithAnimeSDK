@@ -1,0 +1,15 @@
+{
+  "type": "Success",
+  "value": {
+    "kind": "CatalogContentPolicy",
+    "type": "CatalogContentPolicy",
+    "supportsAgeRating": true,
+    "ratingTiers": [
+      { "id": "g", "label": "G (0+)", "allowsAdultToggle": false },
+      { "id": "pg_13", "label": "PG-13 (13+)", "allowsAdultToggle": false },
+      { "id": "r", "label": "R-17 (17+)", "allowsAdultToggle": false },
+      { "id": "r_plus", "label": "R+ (18+)", "allowsAdultToggle": true }
+    ],
+    "supportsAdultToggle": true
+  }
+}

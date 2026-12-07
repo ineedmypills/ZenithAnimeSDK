@@ -417,4 +417,51 @@ describe("defineProvider & dispatcher", () => {
     const searchRes = JSON.parse(await handleZenithDispatch(searchReq));
     expect(searchRes.type).toBe("Success");
   });
+
+  it("dispatches CatalogContentPolicy and preserves filter availability fields", async () => {
+    defineProvider({
+      async getFilters() {
+        return [
+          {
+            name: "Жанр",
+            isAvailable: false,
+            unavailableReason: "Недоступно в режиме скрапинга",
+            filters: [
+              {
+                type: "select",
+                id: "genre",
+                name: "Жанр",
+                options: ["action"],
+                optionLabels: { action: "Экшен" },
+                isAvailable: false,
+                unavailableReason: "Недоступно в режиме скрапинга",
+              },
+            ],
+          },
+        ];
+      },
+      async getContentPolicy() {
+        return {
+          supportsAgeRating: true,
+          ratingTiers: [
+            { id: "g", label: "G (0+)" },
+            { id: "r_plus", label: "R+ (18+)", allowsAdultToggle: true },
+          ],
+          supportsAdultToggle: true,
+        };
+      },
+    });
+
+    const filtersRes = JSON.parse(await handleZenithDispatch(JSON.stringify({ type: "CatalogFilters" })));
+    expect(filtersRes.type).toBe("Success");
+    expect(filtersRes.value.groups[0].isAvailable).toBe(false);
+    expect(filtersRes.value.groups[0].filters[0].optionLabels).toEqual({ action: "Экшен" });
+
+    const policyRes = JSON.parse(await handleZenithDispatch(JSON.stringify({ type: "CatalogContentPolicy" })));
+    expect(policyRes.type).toBe("Success");
+    expect(policyRes.value.type).toBe("CatalogContentPolicy");
+    expect(policyRes.value.supportsAgeRating).toBe(true);
+    expect(policyRes.value.supportsAdultToggle).toBe(true);
+    expect(policyRes.value.ratingTiers[1].allowsAdultToggle).toBe(true);
+  });
 });

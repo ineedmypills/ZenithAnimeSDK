@@ -87,7 +87,10 @@ export interface SelectFilter {
   id: string;
   name: string;
   options: string[];
+  optionLabels?: Record<string, string>;
   defaultIndex?: number;
+  isAvailable?: boolean;
+  unavailableReason?: string;
 }
 
 export interface MultiSelectFilter {
@@ -95,7 +98,10 @@ export interface MultiSelectFilter {
   id: string;
   name: string;
   options: string[];
+  optionLabels?: Record<string, string>;
   defaultSelected?: string[];
+  isAvailable?: boolean;
+  unavailableReason?: string;
 }
 
 export interface TextFilter {
@@ -103,6 +109,8 @@ export interface TextFilter {
   id: string;
   name: string;
   defaultValue?: string;
+  isAvailable?: boolean;
+  unavailableReason?: string;
 }
 
 export interface TriStateFilter {
@@ -110,6 +118,8 @@ export interface TriStateFilter {
   id: string;
   name: string;
   defaultValue?: number;
+  isAvailable?: boolean;
+  unavailableReason?: string;
 }
 
 export interface SortFilter {
@@ -117,8 +127,11 @@ export interface SortFilter {
   id: string;
   name: string;
   options: string[];
+  optionLabels?: Record<string, string>;
   defaultIndex?: number;
   defaultAscending?: boolean;
+  isAvailable?: boolean;
+  unavailableReason?: string;
 }
 
 export type CatalogFilter =
@@ -131,6 +144,21 @@ export type CatalogFilter =
 export interface FilterGroup {
   name: string;
   filters: CatalogFilter[];
+  isAvailable?: boolean;
+  unavailableReason?: string;
+}
+
+export interface CatalogRatingTier {
+  id: string;
+  label: string;
+  allowsAdultToggle?: boolean;
+}
+
+export interface CatalogContentPolicy {
+  supportsAgeRating: boolean;
+  ratingTiers: CatalogRatingTier[];
+  supportsAdultToggle: boolean;
+  unsupportedReason?: string;
 }
 
 /**

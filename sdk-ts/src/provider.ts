@@ -7,6 +7,7 @@
 import {
   BalancedTranslation,
   CatalogCharacterDetails,
+  CatalogContentPolicy,
   CatalogMangaDetails,
   CatalogMediaDetails,
   CatalogMediaItem,
@@ -189,6 +190,14 @@ export interface ProviderDefinition {
    * @returns List of dynamic filter specifications.
    */
   getFilters?(context: ProviderContext): Promise<FilterGroup[]>;
+
+  /**
+   * Declares which age-rating and adult-content controls this catalog supports.
+   *
+   * @param context Host execution context.
+   * @returns Content filtering policy for the active mode/provider.
+   */
+  getContentPolicy?(context: ProviderContext): Promise<CatalogContentPolicy>;
 
   /**
    * Loads full metadata for a specific title.

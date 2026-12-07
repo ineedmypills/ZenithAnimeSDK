@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { PluginManifest, CatalogSearchResult, CatalogMediaDetails, ProviderVideoSource, ImportBatch } from "../src/models.js";
+import { PluginManifest, CatalogSearchResult, CatalogMediaDetails, ProviderVideoSource, ImportBatch, CatalogContentPolicy } from "../src/models.js";
 import { validateManifest } from "../src/package.js";
 
 describe("Cross-Language Golden Fixtures (TypeScript)", () => {
@@ -87,5 +87,20 @@ describe("Cross-Language Golden Fixtures (TypeScript)", () => {
     expect(batch.entries[0].targetStatus).toBe("COMPLETED");
     expect(batch.entries[0].rating).toBe(10);
     expect(batch.entries[0].watchedEpisodes).toBe(24);
+  });
+
+  it("verifies content_policy_response.json matches CatalogContentPolicy schema", () => {
+    const raw = fs.readFileSync(path.join(fixturesDir, "content_policy_response.json"), "utf-8");
+    const payload = JSON.parse(raw);
+
+    expect(payload.type).toBe("Success");
+    expect(payload.value.type).toBe("CatalogContentPolicy");
+    const policy = payload.value as CatalogContentPolicy;
+
+    expect(policy.supportsAgeRating).toBe(true);
+    expect(policy.supportsAdultToggle).toBe(true);
+    expect(policy.ratingTiers).toHaveLength(4);
+    expect(policy.ratingTiers[3].id).toBe("r_plus");
+    expect(policy.ratingTiers[3].allowsAdultToggle).toBe(true);
   });
 });
