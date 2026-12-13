@@ -1,0 +1,53 @@
+name: Publish @zenith-anime/sdk to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-sdk
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk-ts
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 (npm >= 11.5.1 for OIDC Trusted Publishing)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+          cache-dependency-path: sdk-ts/package-lock.json
+
+      - name: Verify npm version supports OIDC Trusted Publishing
+        run: npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck, test, and build
+        run: |
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Validate package exports and types
+        run: |
+          npx --yes publint --strict
+          npx --yes @arethetypeswrong/cli --pack . --profile esm-only
+
+      - name: Publish to npm with OIDC provenance
+        run: npm publish --provenance --access public

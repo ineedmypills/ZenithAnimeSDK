@@ -11,7 +11,7 @@
     "verify": "zenith-sdk verify dist"
   },
   "dependencies": {
-    "@zenith/sdk": "file:../sdk-ts"
+    "@zenith-anime/sdk": "file:../sdk-ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

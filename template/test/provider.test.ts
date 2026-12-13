@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import providerExport from "../src/index.js";
-import { ProviderContext, FetchResponse, FetchHeaders } from "@zenith/sdk";
+import { ProviderContext, FetchResponse, FetchHeaders } from "@zenith-anime/sdk";
 
 declare global {
   var __zenith_dispatch: ((requestJson: string) => Promise<string>) | undefined;
