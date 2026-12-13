@@ -2,11 +2,11 @@
 
 Most third-party anime and media sites do not offer clean public JSON APIs. Scrapers must parse HTML pages directly to extract titles, poster images, episode links, and video player embeds.
 
-Zenith provides **`@zenith/sdk/dom`**, an in-bundle HTML parser powered by **Cheerio Slim** (`htmlparser2`).
+Zenith provides **`@zenith-anime/sdk/dom`**, an in-bundle HTML parser powered by **Cheerio Slim** (`htmlparser2`).
 
 ---
 
-## Why `@zenith/sdk/dom`?
+## Why `@zenith-anime/sdk/dom`?
 
 Traditional plugin architectures rely on the host application to run HTML queries (e.g. sending selector queries across an IPC bridge to Kotlin Jsoup) or spin up heavy invisible WebViews.
 
@@ -19,10 +19,10 @@ In Zenith:
 
 ## Basic Usage
 
-Import `loadHtml` from `@zenith/sdk/dom`:
+Import `loadHtml` from `@zenith-anime/sdk/dom`:
 
 ```ts
-import { loadHtml } from "@zenith/sdk/dom";
+import { loadHtml } from "@zenith-anime/sdk/dom";
 
 const response = await context.fetch("https://example.com/catalog");
 const html = await response.text();

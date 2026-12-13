@@ -44,7 +44,7 @@ cd zenith-provider-mysite
 
 ### 2. Install Dependencies
 
-Install the project dependencies, including `@zenith/sdk`, `esbuild`, and `vitest`:
+Install the project dependencies, including `@zenith-anime/sdk`, `esbuild`, and `vitest`:
 
 ```bash
 npm install
@@ -59,32 +59,28 @@ Inside your cloned repository, you will find the following canonical layout:
 ```
 ├── manifest.json       # Plugin metadata, permissions, host allowlists, zpk
 ├── settings.json       # Declarative UI settings rendered natively in Material 3
-├── icon.png            # 512x512 PNG square icon displayed in the Zenith Store
-├── package.json        # Dependencies, npm scripts, and build tooling
+├── icon.png            # Provider icon (.svg recommended, or .png/.webp) displayed in the Zenith Store
+├── package.json        # Dependencies and npm scripts (zenith-sdk build/package/verify)
 ├── tsconfig.json       # Strict TypeScript compiler options
-├── esbuild.config.mjs  # ES2020 IIFE bundler configuration
 ├── src/
 │   └── index.ts        # Primary provider implementation code
-├── test/
-│   ├── fixtures/       # Saved HTML/JSON responses for deterministic unit tests
-│   │   ├── search.html
-│   │   └── details.html
-│   └── provider.test.ts # Vitest unit tests verifying selectors and mock flow
-└── tools/
-    ├── package.mjs     # Assembles the .zpk ZIP archive
-    └── verify.mjs      # Enforces envelope size, entry count, and security bounds
+└── test/
+    ├── fixtures/       # Saved HTML/JSON responses for deterministic unit tests
+    │   ├── search.html
+    │   └── details.html
+    └── provider.test.ts # Vitest unit tests verifying selectors and mock flow
 ```
 
 ---
 
 ## Basic Provider Implementation
 
-Open `src/index.ts`. A provider is defined using `defineProvider` from `@zenith/sdk/provider`:
+Open `src/index.ts`. A provider is defined using `defineProvider` from `@zenith-anime/sdk/provider`:
 
 ```ts
-import { defineProvider } from "@zenith/sdk/provider";
-import { loadHtml } from "@zenith/sdk/dom";
-import "@zenith/sdk/dispatcher"; // Registers IPC dispatcher
+import { defineProvider } from "@zenith-anime/sdk/provider";
+import { loadHtml } from "@zenith-anime/sdk/dom";
+import "@zenith-anime/sdk/dispatcher"; // Registers IPC dispatcher
 
 export default defineProvider({
   // Diagnostic self-test called from Zenith Settings
@@ -204,7 +200,7 @@ Build your JavaScript bundle and package it into a `.zpk` archive:
 npm run package
 ```
 
-This compiles your TypeScript into a single bundle with `esbuild`, runs package boundary validation via `tools/verify.mjs`, and outputs the archive to:
+This compiles your TypeScript into a single bundle via `zenith-sdk build`, packages and validates envelope boundaries via `zenith-sdk package`, and outputs the archive to:
 
 ```
 dist/template_provider.zpk

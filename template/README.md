@@ -43,21 +43,16 @@ Zenith providers are written in **TypeScript**, bundled with `esbuild` to a sing
 ```
 ├── manifest.json       # Plugin manifest (metadata, capabilities, network hosts, zpk)
 ├── settings.json       # Declarative UI settings schema rendered by Zenith Material 3 UI
-├── icon.png            # 512x512 PNG icon displayed in Zenith Provider Store
-├── package.json        # Dependencies, scripts and author tooling
+├── icon.png            # Provider icon (.svg recommended, or .png/.webp) displayed in Zenith Provider Store
+├── package.json        # Dependencies and npm scripts (zenith-sdk build/package/verify)
 ├── tsconfig.json       # Strict TypeScript configuration
-├── esbuild.config.mjs  # Bundler configuration (es2020 IIFE with polyfills, ~50-150 KiB)
 ├── src/
-│   └── index.ts        # Provider implementation (@zenith/sdk/provider, @zenith/sdk/dom)
-├── test/
-│   ├── fixtures/       # Mock HTML fixtures for deterministic unit testing
-│   │   ├── search.html
-│   │   └── details.html
-│   └── provider.test.ts # Vitest unit tests verifying selectors and IPC dispatcher
-└── tools/
-    ├── package.mjs     # Node.js .zpk package envelope builder and validator
-    ├── verify.mjs      # Envelope boundary and size verification
-    └── zpk_tool.py     # Python CLI tool for packaging, catalog indexing, and verification
+│   └── index.ts        # Provider implementation (@zenith-anime/sdk/provider, @zenith-anime/sdk/dom)
+└── test/
+    ├── fixtures/       # Mock HTML fixtures for deterministic unit testing
+    │   ├── search.html
+    │   └── details.html
+    └── provider.test.ts # Vitest unit tests verifying selectors and IPC dispatcher
 ```
 
 ---
@@ -75,9 +70,9 @@ Implement methods declared by your capabilities:
 - `resolveEpisode(episode, context)`: Resolve direct video streams (HLS/MP4).
 
 ### 3. Parse HTML with In-Bundle Cheerio
-Use `loadHtml` from `@zenith/sdk/dom`:
+Use `loadHtml` from `@zenith-anime/sdk/dom`:
 ```ts
-import { loadHtml } from "@zenith/sdk/dom";
+import { loadHtml } from "@zenith-anime/sdk/dom";
 
 const $ = loadHtml(html);
 const title = $(".anime-title").text().trim();

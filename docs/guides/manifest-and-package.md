@@ -35,7 +35,7 @@ Every provider archive must contain a `manifest.json` file in its root directory
     "js": "index.js"
   },
   "settings": "settings.json",
-  "icon": "icon.png",
+  "icon": "icon.svg",
   "localizedNames": {
     "en": "My Anime Provider",
     "ru": "Мой Аниме Провайдер"
@@ -63,7 +63,7 @@ Every provider archive must contain a `manifest.json` file in its root directory
 | `capabilities` | `string[]`| **Yes** | List of capability identifiers supported by the provider. |
 | `hosts` | `string[]`| **Yes** | Host allowlist for HTTP requests mediated by the Host Broker. |
 | `settings` | `string` | No | Relative path to declarative `settings.json` file. |
-| `icon` | `string` | No | Path to square 512x512 PNG icon file (`icon.png`). |
+| `icon` | `string` | No | Path to provider icon file (`icon.svg` recommended; `.png` and `.webp` are also supported). |
 | `localizedNames`| `object` | No | Map of ISO language codes to localized names. |
 | `localizedDescriptions`| `object`| No | Map of ISO language codes to localized descriptions. |
 
@@ -165,7 +165,7 @@ To protect user devices against zip bombs, excessive memory usage, and rogue nat
 | **JavaScript Entrypoint** | **5 MiB** | Maximum size of `index.js`. (Typical bundles are ~50–150 KiB). |
 | **Manifest Size** | **256 KiB** | Maximum size of `manifest.json`. |
 | **Settings Size** | **128 KiB** | Maximum size of `settings.json`. |
-| **Icon Size** | **256 KiB** | Maximum size of `icon.png`. |
+| **Icon Size** | **256 KiB** | Maximum size of the icon file (`icon.svg`, `icon.png`, or `icon.webp`). |
 | **Resource Size** | **2 MiB** | Maximum size of any individual static file. |
 | **Maximum Entry Count** | **100 entries** | Maximum number of files permitted in the archive. |
 

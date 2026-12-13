@@ -246,10 +246,10 @@ async getSkipTimes(mediaRef, episodeNumber, episodeLength, translationName, cont
 
 Импортеры разбирают файлы списков пользователя (MyAnimeList XML/CSV, Shikimori JSON, AniList JSON) и сохраняют их в локальную базу Zenith.
 
-Импортер описывается через `defineBookmarkImporter` из `@zenith/sdk/bookmark-importer`:
+Импортер описывается через `defineBookmarkImporter` из `@zenith-anime/sdk/bookmark-importer`:
 
 ```ts
-import { defineBookmarkImporter } from "@zenith/sdk/bookmark-importer";
+import { defineBookmarkImporter } from "@zenith-anime/sdk/bookmark-importer";
 
 export default defineBookmarkImporter({
   supportedExtensions: [".csv"],
@@ -290,8 +290,8 @@ export default defineBookmarkImporter({
 Плагин с capability `"BALANCER"` нормализует названия озвучек и переводов, определяет их тип (`"VO"`, `"DUB"`, `"SUB"`, `"ORIGINAL"`) и указывает относительный путь к логотипу внутри `.zpk` архива (`assets/*.svg` или `assets/*.png`).
 
 ```ts
-import { defineProvider } from "@zenith/sdk/provider";
-import "@zenith/sdk/dispatcher";
+import { defineProvider } from "@zenith-anime/sdk/provider";
+import "@zenith-anime/sdk/dispatcher";
 
 export default defineProvider({
   async resolveTranslations(rawNames) {

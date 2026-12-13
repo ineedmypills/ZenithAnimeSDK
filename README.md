@@ -2,7 +2,7 @@
 
 Official SDK and developer documentation for building third-party media providers, catalog scrapers, trackers, and subtitle plugins for the [Zenith](https://github.com/ineedmypills/ZenithAnime) media player ecosystem.
 
-Zenith plugins are authored in **TypeScript** using the portable `@zenith/sdk`, bundled with `esbuild`, and executed in-process inside Zenith's isolated **QuickJS** runtime engine.
+Zenith plugins are authored in **TypeScript** using the portable `@zenith-anime/sdk`, bundled with `esbuild` via the `zenith-sdk` CLI, and executed in-process inside Zenith's isolated **QuickJS** runtime engine.
 
 ---
 
@@ -25,13 +25,13 @@ Documentation website contents:
 - **Getting Started**: Setup with `template/`, running Vitest, packaging `.zpk`.
 - **Manifest & Package Envelope**: Envelope limits (32 MiB uncompressed, 5 MiB JS, max 100 entries, no native binaries).
 - **Provider Capabilities**: Catalog search, direct media streams, BitTorrent discovery, subtitles, skip timings.
-- **Cheerio DOM Parsing**: Fast in-bundle HTML querying via `@zenith/sdk/dom`.
+- **Cheerio DOM Parsing**: Fast in-bundle HTML querying via `@zenith-anime/sdk/dom`.
 - **Network & Host Broker**: Brokered HTTP requests (`context.fetch`), allowlists, anti-bot handling.
 - **Testing & Fixtures**: Deterministic offline unit testing with Vitest.
 
 ---
 
-## TypeScript SDK (`@zenith/sdk`)
+## TypeScript SDK (`@zenith-anime/sdk`)
 
 The portable TypeScript SDK source code resides in `sdk-ts/`:
 
@@ -54,8 +54,8 @@ npm run build
 
 ## Repository Structure
 
-- `sdk-ts/` — `@zenith/sdk` TypeScript SDK (models, dispatcher, host broker context, Cheerio DOM helper, `.zpk` package validator, QuickJS polyfills).
-- `template/` — Starter provider template with `esbuild`, Vitest setup, and `.zpk` packaging tools (`tools/zpk_tool.py`).
+- `sdk-ts/` — `@zenith-anime/sdk` TypeScript SDK and `zenith-sdk` CLI (models, dispatcher, host broker context, Cheerio DOM helper, `.zpk` builder/validator, QuickJS polyfills).
+- `template/` — Starter provider template using `zenith-sdk` CLI and Vitest.
 - `fixtures/` — Shared golden JSON fixtures and sample provider bundle for contract tests.
 - `docs/` — Bilingual VitePress documentation and TypeDoc API reference.
 

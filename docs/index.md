@@ -24,7 +24,7 @@ features:
   - title: Secure Host Broker Gateway
     details: All outbound HTTP requests, user preferences, and mirrors are mediated by Zenith's Ktor engine, enforcing manifest host allowlists and redirect safety.
   - title: In-Bundle Cheerio HTML Parsing
-    details: DOM queries using jQuery-like syntax via `@zenith/sdk/dom` (powered by Cheerio Slim). Operates in JavaScript memory without host IPC round-trips.
+    details: DOM queries using jQuery-like syntax via `@zenith-anime/sdk/dom` (powered by Cheerio Slim). Operates in JavaScript memory without host IPC round-trips.
   - title: Universal .zpk Package Envelope
     details: Packaged into zip-based `.zpk` envelopes that install and execute identically across Android, Linux, macOS, and Windows.
   - title: Modular Capabilities
@@ -36,9 +36,9 @@ features:
 A provider declares its capabilities and parses responses through `defineProvider`:
 
 ```ts
-import { defineProvider } from "@zenith/sdk/provider";
-import { loadHtml } from "@zenith/sdk/dom";
-import "@zenith/sdk/dispatcher";
+import { defineProvider } from "@zenith-anime/sdk/provider";
+import { loadHtml } from "@zenith-anime/sdk/dom";
+import "@zenith-anime/sdk/dispatcher";
 
 export default defineProvider({
   async getSearch(query, page, pageSize, context) {

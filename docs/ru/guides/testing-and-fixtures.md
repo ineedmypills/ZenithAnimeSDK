@@ -48,7 +48,7 @@ import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import providerExport from "../src/index.js";
-import { ProviderContext } from "@zenith/sdk/broker";
+import { ProviderContext } from "@zenith-anime/sdk/broker";
 
 const provider = providerExport.definition;
 
@@ -69,7 +69,7 @@ describe("Тестирование аниме-провайдера", () => {
       status: 200,
       statusText: "OK",
       ok: true,
-      headers: new (await import("@zenith/sdk/broker")).FetchHeaders(),
+      headers: new (await import("@zenith-anime/sdk/broker")).FetchHeaders(),
       text: async () => searchHtml,
       json: async () => JSON.parse(searchHtml)
     } as any);
@@ -94,7 +94,7 @@ describe("Тестирование аниме-провайдера", () => {
       status: 200,
       statusText: "OK",
       ok: true,
-      headers: new (await import("@zenith/sdk/broker")).FetchHeaders(),
+      headers: new (await import("@zenith-anime/sdk/broker")).FetchHeaders(),
       text: async () => emptyHtml,
       json: async () => ({})
     } as any);
@@ -113,7 +113,7 @@ describe("Тестирование аниме-провайдера", () => {
       status: 200,
       statusText: "OK",
       ok: true,
-      headers: new (await import("@zenith/sdk/broker")).FetchHeaders(),
+      headers: new (await import("@zenith-anime/sdk/broker")).FetchHeaders(),
       text: async () => detailsHtml,
       json: async () => ({})
     } as any);

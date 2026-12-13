@@ -44,7 +44,7 @@ cd zenith-provider-mysite
 
 ### 2. Установка зависимостей
 
-Установите пакеты проекта (включая `@zenith/sdk`, `esbuild` и `vitest`):
+Установите пакеты проекта (включая `@zenith-anime/sdk`, `esbuild` и `vitest`):
 
 ```bash
 npm install
@@ -59,32 +59,28 @@ npm install
 ```
 ├── manifest.json       # Метаданные, возможности, белый список хостов сети
 ├── settings.json       # Декларативная схема настроек для нативного Material 3 UI
-├── icon.png            # Квадратная иконка 512x512 для каталога провайдеров
-├── package.json        # Зависимости, скрипты сборки и тестирования
+├── icon.png            # Иконка провайдера (рекомендуется .svg, поддерживаются .png/.webp)
+├── package.json        # Зависимости и скрипты сборки (zenith-sdk build/package/verify)
 ├── tsconfig.json       # Строгая конфигурация TypeScript
-├── esbuild.config.mjs  # Конфигурация сборщика esbuild в формат IIFE
 ├── src/
 │   └── index.ts        # Исходный код провайдера
-├── test/
-│   ├── fixtures/       # Сохраненные HTML/JSON для детерминированных тестов
-│   │   ├── search.html
-│   │   └── details.html
-│   └── provider.test.ts # Модульные тесты селекторов и логики на Vitest
-└── tools/
-    ├── package.mjs     # Упаковщик в архив .zpk
-    └── verify.mjs      # Проверка лимитов размера и безопасности конверта
+└── test/
+    ├── fixtures/       # Сохраненные HTML/JSON для детерминированных тестов
+    │   ├── search.html
+    │   └── details.html
+    └── provider.test.ts # Модульные тесты селекторов и логики на Vitest
 ```
 
 ---
 
 ## Базовая реализация провайдера
 
-Откройте `src/index.ts`. Плагин описывается с помощью функции `defineProvider` из `@zenith/sdk/provider`:
+Откройте `src/index.ts`. Плагин описывается с помощью функции `defineProvider` из `@zenith-anime/sdk/provider`:
 
 ```ts
-import { defineProvider } from "@zenith/sdk/provider";
-import { loadHtml } from "@zenith/sdk/dom";
-import "@zenith/sdk/dispatcher"; // Подключает диспетчер вызовов
+import { defineProvider } from "@zenith-anime/sdk/provider";
+import { loadHtml } from "@zenith-anime/sdk/dom";
+import "@zenith-anime/sdk/dispatcher"; // Подключает диспетчер вызовов
 
 export default defineProvider({
   // Диагностический тест соединения из настроек Zenith
@@ -204,7 +200,7 @@ npm run typecheck
 npm run package
 ```
 
-Скрипт собирает бандл через `esbuild`, проверяет лимиты пакета через `tools/verify.mjs` и создает готовый архив:
+Скрипт собирает бандл через `zenith-sdk build`, упаковывает и проверяет лимиты пакета через `zenith-sdk package` и создает готовый архив:
 
 ```
 dist/template_provider.zpk

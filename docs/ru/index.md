@@ -24,7 +24,7 @@ features:
   - title: Безопасный шлюз Host Broker
     details: Сетевые запросы, настройки и зеркала контролируются нативным клиентом Zenith (Ktor) с проверкой белого списка хостов и безопасностью редиректов.
   - title: Встроенный парсинг HTML (Cheerio)
-    details: Выборка элементов с jQuery-синтаксисом через `@zenith/sdk/dom`. Работает в памяти JS без накладных расходов IPC.
+    details: Выборка элементов с jQuery-синтаксисом через `@zenith-anime/sdk/dom`. Работает в памяти JS без накладных расходов IPC.
   - title: Универсальный пакет .zpk
     details: Провайдер пакуется в zip-архив `.zpk`, который устанавливается и работает одинаково на Android, Linux, macOS и Windows.
   - title: Модульная система возможностей
@@ -36,9 +36,9 @@ features:
 Провайдер объявляет поддерживаемые методы через `defineProvider`:
 
 ```ts
-import { defineProvider } from "@zenith/sdk/provider";
-import { loadHtml } from "@zenith/sdk/dom";
-import "@zenith/sdk/dispatcher";
+import { defineProvider } from "@zenith-anime/sdk/provider";
+import { loadHtml } from "@zenith-anime/sdk/dom";
+import "@zenith-anime/sdk/dispatcher";
 
 export default defineProvider({
   async getSearch(query, page, pageSize, context) {

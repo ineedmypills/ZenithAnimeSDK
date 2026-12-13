@@ -247,10 +247,10 @@ async getSkipTimes(mediaRef, episodeNumber, episodeLength, translationName, cont
 
 Bookmark importers parse user export files (e.g. MyAnimeList XML/CSV, Shikimori JSON, AniList JSON) and import entries into Zenith's local database.
 
-Importers use `defineBookmarkImporter` from `@zenith/sdk/bookmark-importer`:
+Importers use `defineBookmarkImporter` from `@zenith-anime/sdk/bookmark-importer`:
 
 ```ts
-import { defineBookmarkImporter } from "@zenith/sdk/bookmark-importer";
+import { defineBookmarkImporter } from "@zenith-anime/sdk/bookmark-importer";
 
 export default defineBookmarkImporter({
   supportedExtensions: [".csv"],
@@ -291,8 +291,8 @@ export default defineBookmarkImporter({
 A `"BALANCER"` plugin normalizes raw voiceover, dubbing, subtitle, and original-audio labels into canonical studio names, classifies their translation type (`"VO"`, `"DUB"`, `"SUB"`, `"ORIGINAL"`), and provides studio logos packaged under `assets/` inside the `.zpk` archive (`.svg` or `.png`).
 
 ```ts
-import { defineProvider } from "@zenith/sdk/provider";
-import "@zenith/sdk/dispatcher";
+import { defineProvider } from "@zenith-anime/sdk/provider";
+import "@zenith-anime/sdk/dispatcher";
 
 export default defineProvider({
   async resolveTranslations(rawNames) {

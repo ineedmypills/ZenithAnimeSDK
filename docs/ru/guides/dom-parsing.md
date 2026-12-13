@@ -2,11 +2,11 @@
 
 Большинство сторонних сайтов с аниме и фильмами не имеют публичного JSON API. Чтобы получить названия, обложки, ссылки на серии и плееры, плагин должен парсить HTML-страницы.
 
-Zenith предоставляет модуль **`@zenith/sdk/dom`**, включающий встроенный парсер HTML на базе **Cheerio Slim** (`htmlparser2`).
+Zenith предоставляет модуль **`@zenith-anime/sdk/dom`**, включающий встроенный парсер HTML на базе **Cheerio Slim** (`htmlparser2`).
 
 ---
 
-## Преимущества `@zenith/sdk/dom`
+## Преимущества `@zenith-anime/sdk/dom`
 
 Традиционные плагины часто пересылают запросы селекторов хост-приложению (например, через IPC в Kotlin Jsoup) или поднимают тяжелый скрытый WebView.
 
@@ -19,10 +19,10 @@ Zenith предоставляет модуль **`@zenith/sdk/dom`**, включ
 
 ## Базовое использование
 
-Импортируйте `loadHtml` из `@zenith/sdk/dom`:
+Импортируйте `loadHtml` из `@zenith-anime/sdk/dom`:
 
 ```ts
-import { loadHtml } from "@zenith/sdk/dom";
+import { loadHtml } from "@zenith-anime/sdk/dom";
 
 const response = await context.fetch("https://example.com/catalog");
 const html = await response.text();
