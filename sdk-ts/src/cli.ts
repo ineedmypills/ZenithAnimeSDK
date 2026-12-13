@@ -551,9 +551,18 @@ export function generateRepoIndex(options: IndexOptions): { count: number; outpu
     const iconEntry = verified.entries.find((e) => e.name === iconName);
     let entryIconUrl: string | undefined;
     if (iconEntry && manifest.id) {
-      const iconTarget = path.join(iconsDir, `${manifest.id}.png`);
+      const iconExt = path.extname(iconName).toLowerCase() || ".png";
+      const iconFileName = `${manifest.id}${iconExt}`;
+      const iconTarget = path.join(iconsDir, iconFileName);
+      // Remove stale icon with a different extension so old PNGs don't linger next to new SVGs
+      for (const oldExt of [".png", ".svg", ".webp"]) {
+        if (oldExt !== iconExt) {
+          const stalePath = path.join(iconsDir, `${manifest.id}${oldExt}`);
+          if (fs.existsSync(stalePath)) fs.unlinkSync(stalePath);
+        }
+      }
       fs.writeFileSync(iconTarget, extractZipEntry(zpkBuf, iconEntry));
-      entryIconUrl = baseUrl ? `${baseUrl}/icons/${manifest.id}.png` : `icons/${manifest.id}.png`;
+      entryIconUrl = baseUrl ? `${baseUrl}/icons/${iconFileName}` : `icons/${iconFileName}`;
     }
 
     const artifact = { url: artifactUrl, sha256 };
